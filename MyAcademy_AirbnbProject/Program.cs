@@ -1,29 +1,18 @@
+using MyAcademy_AirbnbProject.Services.Abstract;
+using MyAcademy_AirbnbProject.Services.Concrete;
 using MyAcademy_AirbnbProject.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
-//// MongoDB Ayarları
-//builder.Services.Configure<MongoDbSettings>(
-//    builder.Configuration.GetSection("MongoDbSettings"));
 
-//// MongoDB Client
-//builder.Services.AddSingleton<IMongoClient>(sp =>
-//{
-//    var connectionString = builder.Configuration
-//        .GetValue<string>("MongoDbSettings:ConnectionString");
+//MongoDB Settings
+builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("MongoDbSettings"));
 
-//    return new MongoClient(connectionString);
-//});
+//AutoMapper Settings
+builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
-//// MongoDB Database
-//builder.Services.AddSingleton<IMongoDatabase>(sp =>
-//{
-//    var client = sp.GetRequiredService<IMongoClient>();
-
-//    var databaseName = builder.Configuration
-//        .GetValue<string>("MongoDbSettings:DatabaseName");
-
-//    return client.GetDatabase(databaseName);
-//});
+//Dependency Injection Settings
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<ICityService, CityService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
