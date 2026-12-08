@@ -2,6 +2,7 @@
 using MyAcademy_AirbnbProject.Dtos.CategoryDtos;
 using MyAcademy_AirbnbProject.Dtos.CityDtos;
 using MyAcademy_AirbnbProject.Dtos.HouseDtos;
+using MyAcademy_AirbnbProject.Dtos.ReviewDtos;
 using MyAcademy_AirbnbProject.Entities;
 
 namespace MyAcademy_AirbnbProject.Mapping
@@ -25,6 +26,10 @@ namespace MyAcademy_AirbnbProject.Mapping
             CreateMap<City, ResultCityDto>().ReverseMap();
             CreateMap<City, GetByIdCityDto>().ReverseMap();
 
+            CreateMap<Review, CreateReviewDto>().ReverseMap();
+            CreateMap<Review, UpdateReviewDto>().ReverseMap();
+            CreateMap<Review, ResultReviewDto>().ReverseMap();
+            CreateMap<Review, GetByIdReviewDto>().ReverseMap();
         }
     }
 }

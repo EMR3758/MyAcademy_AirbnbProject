@@ -1,6 +1,6 @@
 ﻿namespace MyAcademy_AirbnbProject.Dtos.ReviewDtos
 {
-    public class ResultViewDto
+    public class ResultReviewDto
     {
         public string ReviewId { get; set; }
         public string HouseId { get; set; }
